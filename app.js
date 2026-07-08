@@ -43,9 +43,6 @@ console.log("SECRET TYPE:", typeof process.env.SECRET);
 console.log("SECRET VALUE:", process.env.SECRET);
 const store = MongoStore.create({
     mongoUrl: dbUrl,
-    crypto: {
-        secret: process.env.SECRET,
-    },
     touchAfter: 24 * 3600,
 });
 

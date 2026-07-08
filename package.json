@@ -1,6 +1,6 @@
 {
   "engines":{
-    "node":"v20.20.1"
+    "node":"20.20.1"
   },
   "name": "project1",
   "version": "1.0.0",
