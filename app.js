@@ -39,7 +39,8 @@ async function main() {
 }
 
 // ================= MONGO SESSION STORE =================
-
+console.log("SECRET TYPE:", typeof process.env.SECRET);
+console.log("SECRET VALUE:", process.env.SECRET);
 const store = MongoStore.create({
     mongoUrl: dbUrl,
     crypto: {
@@ -61,7 +62,7 @@ const sessionOptions = {
     saveUninitialized: false,
     cookie: {
         expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
-        maxAge: 7 * 24 * 60 * 60 * 60 * 1000,
+        maxAge: 7 * 24 * 60 * 60 * 1000,
         httpOnly: true,
     },
 };
