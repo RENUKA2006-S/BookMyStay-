@@ -205,7 +205,7 @@ _Add a screenshot here_
 
 GitHub: https://github.com/RENUKA2006-S
 
-LinkedIn: *(Add your LinkedIn profile here)*
+LinkedIn: www.linkedin.com/in/renuka-shete-38475b339
 
 ---
 
