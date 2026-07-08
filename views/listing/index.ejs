@@ -1,0 +1,206 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- ================= HERO SECTION ================= -->
+
+<div class="hero-section">
+    <div class="hero-overlay">
+
+        <h1>Discover Your Perfect Stay</h1>
+
+        <p>
+            Book hotels, villas, apartments and unique homes around the world.
+        </p>
+
+        <% if(currUser){ %>
+
+        <a href="/listings/new" class="btn btn-light btn-lg mt-3">
+            Host Your Property
+        </a>
+
+        <% } %>
+
+    </div>
+</div>
+
+<!-- ================= CATEGORY SECTION ================= -->
+
+<div class="filters-container">
+    <!-- Categories -->
+    <div class="categories">
+
+        <a href="/listings" class="category">🌍 All</a>
+
+        <a href="/listings/category/Beach" class="category">🏖 Beach</a>
+
+        <a href="/listings/category/Mountain" class="category">🏔 Mountain</a>
+
+        <a href="/listings/category/Camping" class="category">🏕 Camping</a>
+
+        <a href="/listings/category/Farm" class="category">🏡 Farm</a>
+
+        <a href="/listings/category/City" class="category">🏙 City</a>
+
+        <a href="/listings/category/Castle" class="category">🏰 Castle</a>
+
+        <a href="/listings/category/Island" class="category">🏝 Island</a>
+
+        <a href="/listings/category/Arctic" class="category">❄ Arctic</a>
+
+    </div>
+
+    <!-- Tax Toggle -->
+
+    <div class="tax-toggle">
+
+        <div class="form-check form-switch">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                id="taxSwitch"
+            >
+
+            <label class="form-check-label" for="taxSwitch">
+
+                Display Total
+
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= HEADING ================= -->
+
+<div class="text-center mb-5">
+
+    <h2 class="fw-bold">
+        Explore Amazing Places
+    </h2>
+
+    <p class="text-muted">
+        Find beautiful stays across India and the world.
+    </p>
+
+</div>
+
+<!-- ================= LISTINGS ================= -->
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+    <% for(let listing of allListings){ %>
+
+    <div class="col">
+
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+
+            <div class="card listing-card h-100">
+
+                <!-- Wishlist Icon -->
+
+               <div class="listing-img-container">
+
+    <form action="/listings/<%= listing._id %>/wishlist" method="POST">
+    <button type="submit" class="wishlist-btn">
+
+        <% if(currUser && listing.likedBy.some(user => user.equals(currUser._id))){ %>
+    <i class="fa-solid fa-heart text-danger"></i>
+<% } else { %>
+    <i class="fa-regular fa-heart"></i>
+<% } %>
+
+    </button>
+</form>
+
+    <img
+        src="<%= listing.image.url %>"
+        class="card-img-top listing-img"
+        alt="<%= listing.title %>"
+    >
+
+</div>
+                
+
+                <!-- Card Body -->
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title">
+
+                        <%= listing.title %>
+
+                    </h5>
+
+                    <p class="text-muted mb-3">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <%= listing.location %>,
+                        <%= listing.country %>
+
+                    </p>
+
+                   <div class="mt-auto">
+
+    <span class="price-tag">
+
+        ₹
+        <%= listing.price
+            ? listing.price.toLocaleString("en-IN")
+            : "N/A" %>
+
+        <span
+            class="tax-price"
+            data-price="<%= listing.price %>"
+            style="display:none;"
+        ></span>
+
+        / night
+
+    </span>
+
+</div>
+
+                    <button class="btn btn-dark mt-3 w-100">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <% } %>
+
+</div>
+
+<!-- ================= EMPTY STATE ================= -->
+
+<% if(allListings.length===0){ %>
+
+<div class="text-center mt-5">
+
+    <h3>No Listings Found</h3>
+
+    <p class="text-muted">
+        Start by creating your first listing.
+    </p>
+
+    <% if(currUser){ %>
+
+    <a href="/listings/new" class="btn btn-dark">
+        Create Listing
+    </a>
+
+    <% } %>
+
+</div>
+
+<% } %>
+<script src="/js/tax.js"></script>

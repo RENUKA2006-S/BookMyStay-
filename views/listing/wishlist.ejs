@@ -1,0 +1,53 @@
+<% layout("/layouts/boilerplate") %>
+
+<h1 class="mb-4">❤️ My Wishlist</h1>
+
+<% if(listings.length === 0){ %>
+
+    <div class="alert alert-info">
+        Your wishlist is empty.
+    </div>
+
+<% } else { %>
+
+<div class="row">
+
+<% listings.forEach(listing => { %>
+
+<div class="col-md-4 mb-4">
+
+    <div class="card">
+
+        <img
+            src="<%= listing.image.url %>"
+            class="card-img-top"
+            style="height:250px;object-fit:cover;"
+        >
+
+        <div class="card-body">
+
+            <h5><%= listing.title %></h5>
+
+            <p>
+                <%= listing.location %>,
+                <%= listing.country %>
+            </p>
+
+            <a
+                href="/listings/<%= listing._id %>"
+                class="btn btn-dark"
+            >
+                View
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+<% } %>

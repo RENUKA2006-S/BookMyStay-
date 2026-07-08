@@ -1,0 +1,81 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+
+    <div class="container-fluid">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="/listings">
+            <i class="fa-solid fa-hotel"></i>
+            <strong>BookMyStay</strong>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- Left Links -->
+            <div class="navbar-nav">
+
+                <a class="nav-link" href="/listings">
+                    Explore
+                </a>
+
+                <% if(currUser){ %>
+
+                <a class="nav-link" href="/listings/new">
+                    New Listing
+                </a>
+
+                <% } %>
+
+            </div>
+
+           <!-- Search Bar -->
+<!-- Right Links -->
+<div class="navbar-nav ms-auto align-items-center">
+
+    <% if(!currUser){ %>
+
+        <a class="nav-link" href="/signup">
+            Sign Up
+        </a>
+
+        <a class="nav-link" href="/login">
+            Login
+        </a>
+
+    <% } else { %>
+
+       <a class="nav-link" href="/listings/wishlist">
+    <i class="fa-solid fa-heart text-danger"></i>
+    Wishlist
+</a>
+
+        <span class="nav-link me-2">
+            👋 Hello,
+            <strong><%= currUser.username %></strong>
+        </span>
+
+        <a class="nav-link" href="/logout">
+            Logout
+        </a>
+
+    <% } %>
+
+</div>
+
+         
+
+        </div>
+
+    </div>
+
+</nav>

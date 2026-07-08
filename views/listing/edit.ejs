@@ -1,0 +1,178 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-md-8 offset-md-2">
+
+        <h2 class="mb-4">Edit Listing</h2>
+
+        <form
+            action="/listings/<%= listing._id %>?_method=PUT"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <!-- Title -->
+
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+
+                <input
+                    type="text"
+                    name="listing[title]"
+                    class="form-control"
+                    value="<%= listing.title %>"
+                    required
+                >
+            </div>
+
+            <!-- Description -->
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+
+                <textarea
+                    name="listing[description]"
+                    class="form-control"
+                    rows="4"
+                    required
+                ><%= listing.description %></textarea>
+            </div>
+
+            <!-- Category -->
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+
+                <select
+                    name="listing[category]"
+                    class="form-select"
+                    required
+                >
+
+                    <option value="Beach" <%= listing.category==="Beach" ? "selected" : "" %>>
+                        🏖 Beach
+                    </option>
+
+                    <option value="Mountain" <%= listing.category==="Mountain" ? "selected" : "" %>>
+                        🏔 Mountain
+                    </option>
+
+                    <option value="Camping" <%= listing.category==="Camping" ? "selected" : "" %>>
+                        🏕 Camping
+                    </option>
+
+                    <option value="Farm" <%= listing.category==="Farm" ? "selected" : "" %>>
+                        🏡 Farm
+                    </option>
+
+                    <option value="City" <%= listing.category==="City" ? "selected" : "" %>>
+                        🏙 City
+                    </option>
+
+                    <option value="Castle" <%= listing.category==="Castle" ? "selected" : "" %>>
+                        🏰 Castle
+                    </option>
+
+                    <option value="Island" <%= listing.category==="Island" ? "selected" : "" %>>
+                        🏝 Island
+                    </option>
+
+                    <option value="Arctic" <%= listing.category==="Arctic" ? "selected" : "" %>>
+                        ❄ Arctic
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- Price -->
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+
+                <input
+                    type="number"
+                    name="listing[price]"
+                    class="form-control"
+                    value="<%= listing.price %>"
+                    required
+                >
+            </div>
+
+            <!-- Location -->
+
+            <div class="mb-3">
+                <label class="form-label">Location</label>
+
+                <input
+                    type="text"
+                    name="listing[location]"
+                    class="form-control"
+                    value="<%= listing.location %>"
+                    required
+                >
+            </div>
+
+            <!-- Country -->
+
+            <div class="mb-3">
+                <label class="form-label">Country</label>
+
+                <input
+                    type="text"
+                    name="listing[country]"
+                    class="form-control"
+                    value="<%= listing.country %>"
+                    required
+                >
+            </div>
+
+            <!-- Current Image -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Current Image
+                </label>
+
+                <br>
+
+                <img
+                    src="<%= listing.image.url %>"
+                    alt="Current Image"
+                    class="img-thumbnail"
+                    style="width:250px;"
+                >
+
+            </div>
+
+            <!-- Upload New Image -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Upload New Image
+                </label>
+
+                <input
+                    type="file"
+                    name="listing[image]"
+                    class="form-control"
+                >
+
+            </div>
+
+            <button class="btn btn-dark">
+                Update Listing
+            </button>
+
+            <a
+                href="/listings/<%= listing._id %>"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
